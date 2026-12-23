@@ -1,5 +1,6 @@
 # --- Stage 1: build the static SvelteKit output ---
-FROM node:20-alpine AS build
+# The output is static, so build it on the native platform even for arm64 images.
+FROM --platform=$BUILDPLATFORM node:20-alpine AS build
 
 WORKDIR /app
 COPY package.json package-lock.json ./

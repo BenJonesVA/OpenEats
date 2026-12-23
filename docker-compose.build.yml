@@ -1,0 +1,9 @@
+# Build from this checkout instead of pulling the published images:
+#   docker compose -f docker-compose.yml -f docker-compose.build.yml up -d --build
+services:
+  backend:
+    image: openeats-api:local
+    build: ./backend
+  frontend:
+    image: openeats-web:local
+    build: ./frontend

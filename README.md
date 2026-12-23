@@ -116,7 +116,14 @@ Staff sign in with a numeric PIN instead of a username/password.
 3. Start the stack:
 
    ```bash
-   docker compose up -d --build
+   docker compose up -d
+   ```
+
+   This pulls prebuilt images (amd64 and arm64). To build from the checkout
+   instead:
+
+   ```bash
+   docker compose -f docker-compose.yml -f docker-compose.build.yml up -d --build
    ```
 
 4. Open the app:
@@ -127,6 +134,18 @@ Staff sign in with a numeric PIN instead of a username/password.
 5. Sign in with the bootstrap admin PIN (default `1234`, or whatever you set
    as `BOOTSTRAP_ADMIN_PIN`), then change it immediately from **Admin →
    Users**.
+
+### Updating
+
+```bash
+docker compose pull && docker compose up -d
+```
+
+Run `git pull` as well when a change touches `docker-compose.yml`.
+
+GitHub Actions builds `ghcr.io/benjonesva/openeats-api` and
+`ghcr.io/benjonesva/openeats-web`. `latest` follows `main`, and each build is
+also tagged `sha-<short commit>`. Set `OPENEATS_TAG` in `.env` to pin a version.
 
 ### Running without Docker (development)
 

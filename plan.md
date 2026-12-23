@@ -31,6 +31,6 @@ Source plan: `C:\Users\Ben\.claude\plans\streamed-jingling-zebra.md` (full origi
 
 ## Verification checklist (for whichever phase is picked up next)
 
-- Backend: `docker compose up -d --build backend frontend`, then `docker compose logs backend --tail=50` for a clean boot.
+- Backend: `docker compose -f docker-compose.yml -f docker-compose.build.yml up -d --build`, then `docker compose logs backend --tail=50` for a clean boot.
 - Curl-test new endpoints with a bearer token from `POST /api/auth/login` (except deliberately-public endpoints like `/api/time-clock/*`).
 - Frontend: walk the golden path in a browser, not just type-check — this project doesn't treat `tsc` passing as feature-complete.

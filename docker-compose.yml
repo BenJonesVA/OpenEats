@@ -1,6 +1,6 @@
 services:
   backend:
-    build: ./backend
+    image: ghcr.io/benjonesva/openeats-api:${OPENEATS_TAG:-latest}
     ports:
       - "3000:3000"
     environment:
@@ -15,7 +15,7 @@ services:
     restart: unless-stopped
 
   frontend:
-    build: ./frontend
+    image: ghcr.io/benjonesva/openeats-web:${OPENEATS_TAG:-latest}
     ports:
       - "8080:80"
     depends_on:
